@@ -35,9 +35,24 @@ $files
 EOF
 folders=$(printf '%s' "$folders" | awk 'NF && !seen[$0]++')
 
+# Open only plain existing folders. Never hand the opener something it could
+# run: an app or bundle folder, a URL, or a value that looks like an option.
+safe_dir() {
+  p="$1"
+  case "$os" in MINGW*|MSYS*|CYGWIN*) p=$(cygpath -u "$1" 2>/dev/null || printf '%s' "$1") ;; esac
+  case "$p" in -*|*://*) return 1 ;; esac
+  [ -d "$p" ] && [ ! -L "$p" ] || return 1
+  case "$p" in
+    *.app|*.app/|*.bundle|*.bundle/|*.prefPane|*.prefPane/|*.saver|*.saver/|*.workflow|*.workflow/|*.plugin|*.plugin/|*.kext|*.kext/) return 1 ;;
+  esac
+  [ -e "$p/Contents/Info.plist" ] && return 1
+  return 0
+}
+
 if [ "$CLAUDE_PLUGIN_OPTION_OPEN_FOLDERS" != "false" ]; then
   while IFS= read -r d; do
     [ -z "$d" ] && continue
+    safe_dir "$d" || continue
     case "$os" in
       MINGW*|MSYS*|CYGWIN*) (explorer.exe "$d" >/dev/null 2>&1 &) ;;
       Darwin) (open "$d" >/dev/null 2>&1 &) ;;
