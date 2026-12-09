@@ -1,0 +1,27 @@
+{
+  "name": "machine-tag-file-reveal",
+  "displayName": "Machine Tag and File Reveal",
+  "version": "0.1.0",
+  "description": "Prefixes the session title with a short machine tag such as [Win], [MacBookPro] or [MacStudio], and at the end of each turn lists the full paths of files Claude created or edited and opens their folders in Explorer or Finder.",
+  "author": {
+    "name": "MKP"
+  },
+  "license": "MIT",
+  "keywords": ["session-title", "machine-name", "explorer", "finder", "files"],
+  "userConfig": {
+    "pc_label": {
+      "type": "string",
+      "title": "Machine tag",
+      "description": "Text placed inside [ ] at the start of the session title. Leave empty to detect it automatically (Win, MacBookPro, MacBookAir, MacStudio, Macmini, iMac, MacPro, Linux).",
+      "required": false,
+      "default": ""
+    },
+    "open_folders": {
+      "type": "boolean",
+      "title": "Open folders",
+      "description": "Open the folders of changed files in Explorer or Finder when a turn ends. When off, only the paths are listed.",
+      "required": false,
+      "default": true
+    }
+  }
+}

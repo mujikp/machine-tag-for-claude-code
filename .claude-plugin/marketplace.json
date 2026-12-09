@@ -1,0 +1,14 @@
+{
+  "name": "machine-tag-for-claude-code",
+  "description": "Claude Code plugin that tags session titles with the machine name and opens the folders of changed files.",
+  "owner": {
+    "name": "MKP"
+  },
+  "plugins": [
+    {
+      "name": "machine-tag-file-reveal",
+      "source": "./",
+      "description": "Prefixes the session title with a short machine tag such as [Win], [MacBookPro] or [MacStudio], and at the end of each turn lists the full paths of files Claude created or edited and opens their folders in Explorer or Finder."
+    }
+  ]
+}
