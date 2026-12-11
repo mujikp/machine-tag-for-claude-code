@@ -1,13 +1,21 @@
 {
   "name": "machine-tag-file-reveal",
   "displayName": "Machine Tag and File Reveal",
-  "version": "0.1.0",
-  "description": "Prefixes the session title with a short machine tag such as [Win], [MacBookPro] or [MacStudio], and at the end of each turn lists the full paths of files Claude created or edited and opens their folders in Explorer or Finder.",
+  "version": "0.2.0",
+  "description": "Prefixes the session title with a short machine tag such as [Win], [MacBookPro] or [MacStudio], lists and opens the folders of files Claude created or edited at the end of each turn, and keeps an instruction ledger so Claude keeps working while tasks are unfinished.",
   "author": {
     "name": "MKP"
   },
   "license": "MIT",
-  "keywords": ["session-title", "machine-name", "explorer", "finder", "files"],
+  "keywords": [
+    "session-title",
+    "machine-name",
+    "explorer",
+    "finder",
+    "files",
+    "instruction-ledger",
+    "task-tracking"
+  ],
   "userConfig": {
     "pc_label": {
       "type": "string",
@@ -22,6 +30,48 @@
       "description": "Open the folders of changed files in Explorer or Finder when a turn ends. When off, only the paths are listed.",
       "required": false,
       "default": true
+    },
+    "task_ledger": {
+      "type": "boolean",
+      "title": "Instruction ledger",
+      "description": "Record each prompt in a ledger and keep Claude working while tasks are unfinished. Needs Python 3.",
+      "required": false,
+      "default": true
+    },
+    "end_of_turn_check": {
+      "type": "boolean",
+      "title": "End-of-turn check",
+      "description": "After each new prompt, ask Claude once to check every ledger item before it stops.",
+      "required": false,
+      "default": true
+    },
+    "max_continues": {
+      "type": "number",
+      "title": "Pushes per prompt",
+      "description": "How many times one prompt may make Claude keep working because of unfinished tasks or leftover words. 0 turns these pushes off.",
+      "required": false,
+      "default": 3
+    },
+    "max_per_hour": {
+      "type": "number",
+      "title": "Pushes per hour",
+      "description": "Upper limit of pushes in one hour for one session.",
+      "required": false,
+      "default": 6
+    },
+    "extra_stop_words": {
+      "type": "string",
+      "title": "Extra stop words",
+      "description": "Comma-separated words. When your last prompt contains one, Claude may stop.",
+      "required": false,
+      "default": ""
+    },
+    "extra_leftover_words": {
+      "type": "string",
+      "title": "Extra leftover words",
+      "description": "Comma-separated words. When Claude's reply contains one, it is told to keep working.",
+      "required": false,
+      "default": ""
     }
   }
 }
